@@ -1,4 +1,4 @@
-FROM crashvb/base:26.04-202612221448@sha256:a5c16f305472bbb959ec35942b025033771c9ff1771fe1ea85e443622ebb10b9 AS parent
+FROM crashvb/base:26.04-202612232130@sha256:25a983526ea33619cb519254963a863c2ed0123c00e072f7b9369f7e14757623 AS parent
 
 FROM haproxy:2.8.9@sha256:0127dc197cf0fd25c27b095cf779c818bc591b88f6a6d4c7ed6ab3e9717679f7
 ARG org_opencontainers_image_created=undefined
@@ -19,8 +19,8 @@ LABEL \
 USER root
 
 # Install packages, download files ...
-COPY --from=parent /sbin/apt-add-repo /sbin/docker-* /sbin/entrypoint /sbin/healthcheck /sbin/
-COPY --from=parent /usr/local/lib/entrypoint.sh /usr/local/lib/
+COPY --from=parent /usr/sbin/docker-apt* /usr/sbin/entrypoint /usr/sbin/healthcheck /usr/sbin/
+COPY --from=parent /usr/lib/entrypoint.sh /usr/lib/
 RUN docker-apt ca-certificates curl gettext-base procps pwgen wget vim
 
 # Configure: bash profile
@@ -34,8 +34,8 @@ RUN mkdir --mode=0755 --parents /etc/entrypoint.d/ /etc/healthcheck.d/
 # Configure: healthcheck
 COPY healthcheck.haproxy /etc/healthcheck.d/haproxy
 
-HEALTHCHECK CMD /sbin/healthcheck
+HEALTHCHECK CMD /usr/sbin/healthcheck
 
-ENTRYPOINT ["/sbin/entrypoint"]
+ENTRYPOINT ["/usr/sbin/entrypoint"]
 CMD ["/usr/local/sbin/haproxy", "-f", "/usr/local/etc/haproxy/haproxy.cfg"]
 
