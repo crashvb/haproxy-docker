@@ -1,11 +1,11 @@
 FROM crashvb/base:26.04-202612232130@sha256:25a983526ea33619cb519254963a863c2ed0123c00e072f7b9369f7e14757623 AS parent
 
-FROM haproxy:2.8.9@sha256:0127dc197cf0fd25c27b095cf779c818bc591b88f6a6d4c7ed6ab3e9717679f7
+FROM haproxy:2.8.9@sha256:fd7096d123e883d511fc776c484d91725d3d1a32d7a6d3992ee8c70d3440f862
 ARG org_opencontainers_image_created=undefined
 ARG org_opencontainers_image_revision=undefined
 LABEL \
 	org.opencontainers.image.authors="Richard Davis <crashvb@gmail.com>" \
-	org.opencontainers.image.base.digest="sha256:0127dc197cf0fd25c27b095cf779c818bc591b88f6a6d4c7ed6ab3e9717679f7" \
+	org.opencontainers.image.base.digest="sha256:fd7096d123e883d511fc776c484d91725d3d1a32d7a6d3992ee8c70d3440f862" \
 	org.opencontainers.image.base.name="haproxy:2.8.9" \
 	org.opencontainers.image.created="${org_opencontainers_image_created}" \
 	org.opencontainers.image.description="Contains haproxy." \
